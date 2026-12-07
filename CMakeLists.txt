@@ -33,7 +33,8 @@ if(WIN32)
 endif()
 
 if(MSVC)
-    target_compile_options(search_engine PRIVATE /W3 /O2)
+    # /O2 conflicts with /RTC1 (MSVC Debug default), so only apply it outside Debug
+    target_compile_options(search_engine PRIVATE /W3 $<$<NOT:$<CONFIG:Debug>>:/O2>)
 else()
     target_compile_options(search_engine PRIVATE -Wall -Wextra -O2)
 endif()
